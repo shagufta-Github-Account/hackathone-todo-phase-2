@@ -42,11 +42,14 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
     await deleteTask(task.id);
   };
 
-  const handleSaveTask = async (id: number, title: string, description: string) => {
+  // Fixed handleSaveTask to return a boolean
+  const handleSaveTask = async (id: number, title: string, description: string): Promise<boolean> => {
     const success = await updateTask(id, { title, description });
     if (success) {
       setEditingTask(null);
+      return true; // Error fixed here
     }
+    return false; // Error fixed here
   };
 
   return (
@@ -81,10 +84,8 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
 
       {/* Main Content */}
       <main className="max-w-2xl mx-auto px-6 py-10">
-        {/* Add Task Form */}
         <AddTaskForm onAdd={addTask} loading={loading} />
 
-        {/* Error Message */}
         {error && (
           <div className="mb-6 p-4 rounded-xl flex items-center gap-3" style={{ backgroundColor: '#FEF2F2', border: '1px solid #FECACA' }}>
             <svg className="w-5 h-5 flex-shrink-0" style={{ color: '#EF4444' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,7 +100,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
           </div>
         )}
 
-        {/* Filters */}
         <div className="flex gap-2 mb-6">
           {(['all', 'active', 'completed'] as const).map((f) => (
             <button
@@ -119,7 +119,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
           ))}
         </div>
 
-        {/* Loading State */}
         {loading && tasks.length === 0 && (
           <div className="flex items-center justify-center py-16">
             <svg className="w-8 h-8 animate-spin" style={{ color: '#8B5CF6' }} fill="none" viewBox="0 0 24 24">
@@ -129,7 +128,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
           </div>
         )}
 
-        {/* Tasks List */}
         {!loading && (
           <TaskList
             tasks={filteredTasks}
@@ -141,7 +139,6 @@ export function Dashboard({ user, onLogout }: DashboardProps) {
         )}
       </main>
 
-      {/* Edit Modal */}
       {editingTask && (
         <EditTaskModal
           task={editingTask}
