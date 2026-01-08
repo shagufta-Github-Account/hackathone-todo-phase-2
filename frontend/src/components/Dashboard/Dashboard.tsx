@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTasks } from '@/hooks/useTasks';
-import { TaskList, AddTaskForm, EditTaskModal } from '@/components/Tasks';
+import { TaskList, AddTaskForm, EditTaskModal } from '@/components/tasks';
 import type { Task } from '@/lib/types';
 
 interface DashboardProps {
